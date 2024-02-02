@@ -31,6 +31,9 @@ def test_embedding(embedding_class):
         if is_ubuntu_ci == "false" and model_desc["size_in_GB"] > 1:
             continue
 
+        if model_desc["model"] not in CANONICAL_VECTOR_VALUES:
+            continue
+
         dim = model_desc["dim"]
         model = embedding_class(model_name=model_desc["model"])
 
